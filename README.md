@@ -5,8 +5,8 @@ Kleiner Wrapper um [yt-dlp](https://github.com/yt-dlp/yt-dlp), der YouTube-Video
 ## Benutzung
 
 ```sh
-make video URL="https://www.youtube.com/watch?v=..."        # -> downloads/<Titel>.mp3
-make playlist URL="https://www.youtube.com/playlist?list=..." # -> downloads/<Playlist-Name>/<Titel>.mp3
+make video URL="https://www.youtube.com/watch?v=..."        # -> downloads/<Datum>/<Titel>.mp3
+make playlist URL="https://www.youtube.com/playlist?list=..." # -> downloads/<Datum>/<Playlist-Name>/<Titel>.mp3
 make update                                                  # nur yt-dlp aktualisieren
 make help
 ```
@@ -22,4 +22,4 @@ Jeder Download aktualisiert zuerst yt-dlp auf die neueste Version.
 
 Ohne Angabe wird `uv` genommen, wenn `uv` und `ffmpeg` installiert sind, sonst `docker`.
 
-Der Zielordner lässt sich mit `OUTPUT_DIR=/pfad` ändern.
+Downloads landen in einem Unterordner mit dem heutigen Datum (`JJJJ-MM-TT`), z.B. `downloads/2026-12-02/`. Der Basisordner lässt sich mit `OUTPUT_DIR=/pfad` ändern.

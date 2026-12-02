@@ -8,13 +8,15 @@ import argparse
 import os
 import re
 import sys
+from datetime import date
 from pathlib import Path
 
 import yt_dlp
 from yt_dlp.postprocessor import PostProcessor
 from yt_dlp.version import __version__ as YTDLP_VERSION
 
-OUTPUT_DIR = Path(os.environ.get("OUTPUT_DIR", "downloads"))
+# Jeder Tag bekommt einen eigenen Unterordner, z.B. downloads/2026-12-02/.
+OUTPUT_DIR = Path(os.environ.get("OUTPUT_DIR", "downloads")) / date.today().isoformat()
 
 BASE_OPTIONS = {
     "format": "bestaudio/best",
